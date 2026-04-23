@@ -1,0 +1,53 @@
+{
+  "name": "photo-manager",
+  "version": "0.1.0",
+  "description": "AI-powered photo management for macOS",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "env -u ELECTRON_RUN_AS_NODE electron-vite dev",
+    "build": "env -u ELECTRON_RUN_AS_NODE electron-vite build",
+    "preview": "electron-vite preview",
+    "package": "env -u ELECTRON_RUN_AS_NODE electron-vite build && electron-builder",
+    "postinstall": "electron-rebuild -f -w better-sqlite3,sharp"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "chokidar": "^3.6.0",
+    "date-fns": "^3.6.0",
+    "electron": "^33.4.11",
+    "exifr": "^7.1.3",
+    "express": "^5.2.1",
+    "fast-glob": "^3.3.2",
+    "immer": "^10.1.1",
+    "maplibre-gl": "^4.4.0",
+    "p-limit": "^2.3.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "react-map-gl": "^7.1.7",
+    "react-window": "^1.8.10",
+    "sharp": "^0.33.4",
+    "supercluster": "^8.0.1",
+    "uuid": "^9.0.1",
+    "zustand": "^4.5.2"
+  },
+  "devDependencies": {
+    "@electron-toolkit/tsconfig": "^2.0.0",
+    "@electron/notarize": "^2.3.0",
+    "@electron/rebuild": "^3.6.0",
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.14.8",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/react-window": "^1.8.8",
+    "@types/supercluster": "^7.1.3",
+    "@types/uuid": "^9.0.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.0",
+    "electron-builder": "^24.13.3",
+    "electron-vite": "^2.3.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.5.3"
+  }
+}

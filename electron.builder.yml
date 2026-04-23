@@ -1,0 +1,41 @@
+appId: com.photomanager.app
+productName: Photo Manager
+copyright: "Copyright © 2026"
+
+directories:
+  buildResources: build
+  output: dist
+
+files:
+  - out/**/*
+  - "!out/**/*.map"
+
+asarUnpack:
+  - node_modules/sharp/**/*
+  - node_modules/@img/**/*
+  - node_modules/better-sqlite3/build/**/*
+
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+    - target: zip
+      arch: [x64, arm64]
+  category: public.app-category.photography
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  extendInfo:
+    NSPhotoLibraryUsageDescription: "Photo Manager needs access to your Photos library to import and display your photos and albums."
+
+dmg:
+  title: "${productName} ${version}"
+  contents:
+    - x: 410
+      y: 150
+      type: link
+      path: /Applications
+    - x: 130
+      y: 150
+      type: file
